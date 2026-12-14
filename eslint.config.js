@@ -1,10 +1,9 @@
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
-import filenames from "@kavsingh/eslint-plugin-filenames";
-import tailwindcss from "eslint-plugin-better-tailwindcss";
 import astro from "eslint-plugin-astro";
+import tailwindcss from "eslint-plugin-better-tailwindcss";
 import jsxA11y from "eslint-plugin-jsx-a11y";
-import prettier from "eslint-plugin-prettier/recommended";
+import unicorn from "eslint-plugin-unicorn";
+import { defineConfig } from "eslint/config";
 import * as tsEslint from "typescript-eslint";
 
 export default defineConfig(
@@ -16,20 +15,21 @@ export default defineConfig(
 	},
 
 	js.configs.recommended,
-	filenames.configs.kebab,
 	tsEslint.configs.strictTypeChecked,
 	tsEslint.configs.stylisticTypeChecked,
 
 	{
+		plugins: { unicorn },
 		rules: {
 			camelcase: "off",
+			curly: ["error", "multi-line", "consistent"],
 			"no-console": "off",
 			"no-restricted-syntax": [
 				"error",
 				{ selector: "TSEnumDeclaration", message: "Avoid using enums" },
 			],
 			"no-unreachable": "error",
-			"@typescript-eslint/consistent-type-definitions": ["error", "type"],
+			"@typescript-eslint/consistent-type-definitions": ["error", "interface"],
 			"@typescript-eslint/consistent-type-imports": "error",
 			"@typescript-eslint/member-ordering": ["error"],
 			"@typescript-eslint/restrict-template-expressions": [
@@ -57,6 +57,10 @@ export default defineConfig(
 					ignoreRestSiblings: true,
 				},
 			],
+
+			"unicorn/catch-error-name": ["error", { name: "cause" }],
+			"unicorn/filename-case": ["error", { case: "kebabCase" }],
+			"unicorn/prefer-node-protocol": "error",
 		},
 	},
 
@@ -83,7 +87,7 @@ export default defineConfig(
 	},
 
 	{
-		files: ["src/**/*.astro", "src/**/*.tsx"],
+		files: ["src/**/*.astro"],
 		extends: [
 			jsxA11y.flatConfigs.recommended,
 			tailwindcss.configs["recommended-error"],
@@ -91,7 +95,7 @@ export default defineConfig(
 		settings: {
 			"better-tailwindcss": {
 				cwd: import.meta.dirname,
-				entryPoint: "./src/app.css",
+				entryPoint: "src/app.css",
 			},
 		},
 		rules: {
@@ -100,15 +104,6 @@ export default defineConfig(
 				"error",
 				{ detectComponentClasses: true },
 			],
-		},
-	},
-
-	prettier,
-
-	{
-		rules: {
-			curly: ["error", "multi-line", "consistent"],
-			"prettier/prettier": "error",
 		},
 	},
 );

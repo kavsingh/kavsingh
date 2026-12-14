@@ -5,7 +5,9 @@ import Article from "./article.astro";
 
 import type { CollectionEntry } from "astro:content";
 
-export type Props = { entry: CollectionEntry<"education"> };
+export interface Props {
+	entry: CollectionEntry<"education">;
+}
 
 const { entry } = Astro.props;
 const { institution, program, status, period, location, web, print } =
@@ -16,6 +18,8 @@ const { Content } = await render(entry);
 <Article web={web} print={print}>
 	<span slot="title">{program}</span>
 	<span slot="subtitle">{institution}</span>
-	<span slot="meta">{status}, {period}, {location}</span>
+	<span slot="meta">
+		{status}, {period}, {location}
+	</span>
 	<Content />
 </Article>

@@ -1,6 +1,6 @@
 {
 	"hard_tabs": true,
-	"formatter": "prettier",
+	"formatter": [{ "language_server": { "name": "oxfmt" } }],
 	"format_on_save": "on",
 	"code_actions_on_format": { "source.fixAll.eslint": true },
 
@@ -23,29 +23,30 @@
 
 	"languages": {
 		"TypeScript": {
-			"language_servers": ["vtsls", "eslint"],
-			"formatter": [{ "language_server": { "name": "eslint" } }]
+			"language_servers": [
+				"typescript-ls",
+				"eslint",
+				"tailwindcss-language-server",
+				"oxfmt"
+			]
 		},
 
-		"JavaScript": {
-			"language_servers": ["vtsls", "eslint"],
-			"formatter": [{ "language_server": { "name": "eslint" } }]
-		},
+		"JavaScript": { "language_servers": ["typescript-ls", "eslint", "oxfmt"] },
 
 		"Astro": {
 			"language_servers": [
 				"astro-language-server",
+				"typescript-ls",
 				"tailwindcss-language-server",
-				"vtsls",
-				"eslint"
-			],
-			"formatter": [{ "language_server": { "name": "eslint" } }]
+				"oxfmt"
+			]
 		},
 
 		"CSS": {
 			"language_servers": [
-				"tailwindcss-intellisense-css",
 				"tailwindcss-language-server",
+				"tailwindcss-intellisense-css",
+				"oxfmt",
 				"!vscode-css-language-server"
 			]
 		}

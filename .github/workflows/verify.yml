@@ -9,6 +9,7 @@ jobs:
     name: Verify
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: ./.github/actions/setup
-      - run: bun run lint
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
+        with: { require-lockfile: true, cache: true }
+      - run: pnpm run lint

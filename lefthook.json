@@ -4,18 +4,18 @@
 		"parallel": true,
 		"jobs": [
 			{
-				"glob": ["*.{css,html,json,jsonc,yaml,yml}"],
-				"run": "bun prettier --no-error-on-unmatched-pattern {staged_files}",
+				"glob": ["*.{ts,astro,css,html,json,jsonc,yaml,yml}"],
+				"run": "pnpm oxfmt --no-error-on-unmatched-pattern {staged_files}",
 				"stage_fixed": true
 			},
 			{
 				"glob": ["*.{ts,astro}"],
-				"run": "bun eslint --fix --no-error-on-unmatched-pattern {staged_files}",
+				"run": "pnpm eslint --fix --no-error-on-unmatched-pattern {staged_files}",
 				"stage_fixed": true
 			}
 		]
 	},
 	"pre-push": {
-		"jobs": [{ "run": "bun run lint" }]
+		"jobs": [{ "run": "pnpm run lint" }]
 	}
 }

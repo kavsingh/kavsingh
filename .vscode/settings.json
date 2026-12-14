@@ -3,18 +3,11 @@
 	"editor.formatOnSave": true,
 	"editor.codeActionsOnSave": { "source.fixAll.eslint": "always" },
 	"editor.quickSuggestions": { "strings": true },
-	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"js/ts.tsdk.path": "node_modules/@typescript/native-preview/lib",
+	"js/ts.experimental.useTsgo": true,
 	"eslint.workingDirectories": [{ "mode": "auto" }],
-	"eslint.validate": [
-		"javascript",
-		"javascriptreact",
-		"typescript",
-		"typescriptreact",
-		"astro"
-	],
+	"eslint.validate": ["typescript", "astro", "javascript"],
 	"tailwindCSS.includeLanguages": { "astro": "html" },
-	"tailwindCSS.experimental.configFile": "src/app.css",
-	"[typescript]": { "editor.defaultFormatter": "dbaeumer.vscode-eslint" },
-	"[javascript]": { "editor.defaultFormatter": "dbaeumer.vscode-eslint" },
-	"[astro]": { "editor.defaultFormatter": "dbaeumer.vscode-eslint" }
+	"tailwindCSS.experimental.configFile": "src/app.css"
 }
