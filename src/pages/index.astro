@@ -2,26 +2,25 @@
 import { getCollection } from "astro:content";
 
 import "../app.css";
-
-import ContactLinks from "../components/contact-links.astro";
-import Experience from "../components/experience.astro";
-import Education from "../components/education.astro";
-import Content from "../components/content.astro";
 import CollectionSection from "../components/collection-section.astro";
-import { sortIds } from "../utils/sort";
+import ContactLinks from "../components/contact-links.astro";
+import Content from "../components/content.astro";
+import Education from "../components/education.astro";
+import Experience from "../components/experience.astro";
 import Posthog from "../components/posthog.astro";
+import { sortById } from "../utils/sort";
 
-const experienceCollection = (await getCollection("experience")).sort(sortIds);
-const educationCollection = (await getCollection("education")).sort(sortIds);
+const experienceCollection = await getCollection("experience").then(sortById);
+const educationCollection = await getCollection("education").then(sortById);
 const csp = import.meta.env.DEV
 	? "default-src * 'unsafe-inline';"
-	: [
+	: `${[
 			"default-src 'none'",
 			"style-src 'self' 'unsafe-inline'",
 			"script-src 'self' 'unsafe-inline' eu-assets.i.posthog.com",
 			"connect-src 'self' eu.i.posthog.com eu-assets.i.posthog.com",
 			"img-src 'self'",
-		].join(";") + ";";
+		].join(";")};`;
 ---
 
 <!doctype html>
@@ -41,13 +40,9 @@ const csp = import.meta.env.DEV
 		<link rel="icon" type="image/png" href="kavsingh/favicon.png" />
 	</head>
 	<body>
-		<main
-			class="mx-auto grid max-w-4xl grid-cols-[1fr] gap-16 p-8 sm:grid-cols-[fit-content(30%)_1fr] sm:gap-y-32 sm:py-16 print:max-w-none print:p-4"
-		>
+		<main class="mx-auto grid max-w-4xl grid-cols-[1fr] gap-16 p-8 sm:grid-cols-[fit-content(30%)_1fr] sm:gap-y-32 sm:py-16 print:max-w-none print:p-4">
 			<header class="sm:mb-32 sm:contents">
-				<h1
-					class="self-center p-0 text-2xl font-semibold text-black dark:text-white"
-				>
+				<h1 class="self-center p-0 text-2xl font-semibold text-black dark:text-white">
 					Kanwaljeet Singh
 				</h1>
 				<div class="self-center">
@@ -56,7 +51,9 @@ const csp = import.meta.env.DEV
 			</header>
 			<section class="sm:contents" aria-labelledby="about-title">
 				<h2 class="mb-4 text-5xl" id="about-title">
-					<span role="img" aria-hidden={true}>👋</span>
+					<span role="img" aria-hidden={true}>
+						👋
+					</span>
 					<div class="sr-only">About</div>
 				</h2>
 				<Content>
@@ -68,27 +65,27 @@ const csp = import.meta.env.DEV
 				</Content>
 			</section>
 			<CollectionSection aria-labelledby="work-title">
-				<span id="work-title" slot="title">Work</span>
+				<span id="work-title" slot="title">
+					Work
+				</span>
 				<ul>
-					{
-						experienceCollection.map((entry) => (
-							<li class="mb-8 sm:mb-16">
-								<Experience entry={entry} />
-							</li>
-						))
-					}
+					{experienceCollection.map((entry) => (
+						<li class="mb-8 sm:mb-16">
+							<Experience entry={entry} />
+						</li>
+					))}
 				</ul>
 			</CollectionSection>
 			<CollectionSection aria-labelledby="study-title">
-				<span id="study-title" slot="title">Study</span>
+				<span id="study-title" slot="title">
+					Study
+				</span>
 				<ul>
-					{
-						educationCollection.map((entry) => (
-							<li class="mb-8 sm:mb-16">
-								<Education entry={entry} />
-							</li>
-						))
-					}
+					{educationCollection.map((entry) => (
+						<li class="mb-8 sm:mb-16">
+							<Education entry={entry} />
+						</li>
+					))}
 				</ul>
 			</CollectionSection>
 		</main>

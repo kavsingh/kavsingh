@@ -1,3 +1,3 @@
-[![main](https://github.com/kavsingh/kavsingh/actions/workflows/verify.yaml/badge.svg)](https://github.com/kavsingh/kavsingh/actions/workflows/verify.yaml)
+[![main](https://github.com/kavsingh/kavsingh/actions/workflows/verify.yml/badge.svg)](https://github.com/kavsingh/kavsingh/actions/workflows/verify.yml)
 
-personal page via [astro](https://astro.build/)
+personal page
