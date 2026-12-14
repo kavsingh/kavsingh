@@ -10,7 +10,7 @@
 			},
 			{
 				"glob": ["*.{ts,astro}"],
-				"run": "pnpm eslint --fix --no-error-on-unmatched-pattern {staged_files}",
+				"run": "pnpm oxlint --fix --no-error-on-unmatched-pattern {staged_files}",
 				"stage_fixed": true
 			}
 		]
