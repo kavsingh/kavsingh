@@ -2,16 +2,9 @@
 	"hard_tabs": true,
 	"formatter": [{ "language_server": { "name": "oxfmt" } }],
 	"format_on_save": "on",
-	"code_actions_on_format": { "source.fixAll.eslint": true },
+	"code_actions_on_format": { "source.fixAll.oxc": true },
 
 	"lsp": {
-		"eslint": {
-			"settings": {
-				"includeLanguages": { "Astro": "html" },
-				"workingDirectories": [{ "mode": "auto" }]
-			}
-		},
-
 		"tailwindcss-language-server": {
 			"settings": {
 				"includeLanguages": { "Astro": "html" },
@@ -25,13 +18,13 @@
 		"TypeScript": {
 			"language_servers": [
 				"typescript-ls",
-				"eslint",
+				"oxlint",
 				"tailwindcss-language-server",
 				"oxfmt"
 			]
 		},
 
-		"JavaScript": { "language_servers": ["typescript-ls", "eslint", "oxfmt"] },
+		"JavaScript": { "language_servers": ["typescript-ls", "oxlint", "oxfmt"] },
 
 		"Astro": {
 			"language_servers": [

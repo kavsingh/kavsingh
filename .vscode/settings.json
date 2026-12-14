@@ -1,13 +1,11 @@
 {
 	"files.associations": { "*.css": "tailwindcss" },
 	"editor.formatOnSave": true,
-	"editor.codeActionsOnSave": { "source.fixAll.eslint": "always" },
+	"editor.codeActionsOnSave": { "source.fixAll.oxc": "always" },
 	"editor.quickSuggestions": { "strings": true },
 	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"js/ts.tsdk.path": "node_modules/@typescript/native-preview/lib",
 	"js/ts.experimental.useTsgo": true,
-	"eslint.workingDirectories": [{ "mode": "auto" }],
-	"eslint.validate": ["typescript", "astro", "javascript"],
 	"tailwindCSS.includeLanguages": { "astro": "html" },
 	"tailwindCSS.experimental.configFile": "src/app.css"
 }
